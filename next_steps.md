@@ -18,6 +18,9 @@ interactive spatial essay that is ready to publish.
 3. Reread this handoff after synchronization and verify its claims against the
    integrated files.
 4. Run `npm run check` before making further changes.
+5. Git fetch, pull, and push use a working credential path. The separate
+   `gh auth status` check reported an invalid GitHub CLI token on 2026-07-30;
+   run `gh auth login -h github.com` before a workflow specifically needs `gh`.
 
 ## Verified handoff state
 
@@ -25,6 +28,10 @@ interactive spatial essay that is ready to publish.
 stations, 22 registered object types, 44 evidence sources, and 41 required
 interface controls; strict TypeScript checking and the production build also
 passed.
+
+Local `main` tracks `origin/main`. Commit `4d40af3` established the verified
+project as the repository's initial history, and `git pull --ff-only` reported
+that local and remote were synchronized immediately after publication.
 
 The current production build contains:
 
