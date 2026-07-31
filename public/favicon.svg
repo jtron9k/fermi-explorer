@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fermi Explorer">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#16233d"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#8aabff" stroke-opacity=".3"/>
+  <circle cx="32" cy="32" r="3" fill="#b9cdff" filter="url(#glow)"/>
+  <path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="#8aabff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 42V22h15M20 31h12" fill="none" stroke="#eef3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="22" r="2" fill="#69e6b2"/>
+  <circle cx="47" cy="28" r="1.5" fill="#69e6b2" opacity=".75"/>
+  <circle cx="43" cy="34" r="1" fill="#69e6b2" opacity=".5"/>
+</svg>

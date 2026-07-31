@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="Explore the Fermi paradox through an interactive atlas of cosmic silence, scientific arguments, and ideas about alien life."
+  />
+  <meta name="theme-color" content="#05070d" />
+  <meta property="og:title" content="Fermi Explorer · An Atlas of Cosmic Silence" />
+  <meta
+    property="og:description"
+    content="Navigate 22 scientific arguments about the Fermi paradox and the search for life beyond Earth."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Fermi Explorer · An Atlas of Cosmic Silence</title>
+</head>
+<body>
+  <a class="skip-link" href="#atlas-panel">Skip to the signal atlas</a>
+
+  <main id="app">
+    <section id="loading-screen" aria-labelledby="boot-title">
+      <div class="boot-grid" aria-hidden="true"></div>
+      <div class="boot-orbit boot-orbit--outer" aria-hidden="true"></div>
+      <div class="boot-orbit boot-orbit--inner" aria-hidden="true"></div>
+
+      <div class="boot-shell">
+        <div class="boot-status">
+          <span class="status-light" aria-hidden="true"></span>
+          <span id="boot-status-copy">Interactive field guide · 22 signals</span>
+        </div>
+
+        <div class="boot-copy">
+          <p class="eyebrow">The universe is old. The evidence is silent.</p>
+          <h1 id="boot-title">
+            <span>Fermi</span>
+            <span>Explorer</span>
+          </h1>
+          <p class="boot-deck">
+            Navigate a living atlas of the strongest explanations for cosmic silence,
+            from hard statistics to dark forests and postbiological minds.
+          </p>
+        </div>
+
+        <div class="boot-actions">
+          <button id="enter-btn" class="primary-action" type="button">
+            <span id="enter-label">Begin the expedition</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button id="enter-silent-btn" class="text-action" type="button">
+            Enter without sound
+          </button>
+        </div>
+
+        <div class="boot-readout" aria-label="Expedition summary">
+          <div>
+            <span class="readout-value">12</span>
+            <span class="readout-label">Fermi signals</span>
+          </div>
+          <div>
+            <span class="readout-value">10</span>
+            <span class="readout-label">Beyond Fermi</span>
+          </div>
+          <div>
+            <span class="readout-value">∞</span>
+            <span class="readout-label">Open questions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="boot-footer" aria-hidden="true">
+        <span>FIELD SYSTEM / FERMI-01</span>
+        <span>CHICAGO · EARTH</span>
+      </div>
+    </section>
+
+    <div id="explorer-interface" aria-hidden="true" inert>
+    <header id="topbar" aria-label="Explorer controls">
+      <div class="topbar-cluster">
+        <button
+          id="atlas-toggle"
+          class="icon-button atlas-toggle"
+          type="button"
+          aria-controls="atlas-panel"
+          aria-expanded="false"
+          aria-label="Open signal atlas"
+        >
+          <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+        </button>
+
+        <button id="home-btn" class="wordmark" type="button" aria-label="Return to the origin">
+          <span class="wordmark-mark" aria-hidden="true">F∴</span>
+          <span>Fermi Explorer</span>
+        </button>
+      </div>
+
+      <div id="location-readout" class="location-readout" aria-live="polite">
+        <span class="status-light" aria-hidden="true"></span>
+        <span id="location-label">Origin / listening post</span>
+      </div>
+
+      <div class="topbar-cluster topbar-cluster--end">
+        <button
+          id="mode-toggle"
+          class="utility-button"
+          type="button"
+          aria-label="Flight mode"
+          aria-pressed="false"
+        >
+          <span class="utility-icon" aria-hidden="true">⌁</span>
+          <span id="mode-label">Pilot ship</span>
+        </button>
+        <button
+          id="sound-toggle"
+          class="icon-button"
+          type="button"
+          aria-label="Ambient sound"
+          aria-pressed="false"
+        >
+          <span id="sound-icon" aria-hidden="true">◖))</span>
+        </button>
+        <div class="progress-chip" aria-label="Exploration progress">
+          <span id="progress-count">00</span>
+          <span class="progress-divider">/</span>
+          <span>22</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="atlas-backdrop" aria-hidden="true"></div>
+    <aside
+      id="atlas-panel"
+      role="dialog"
+      aria-labelledby="atlas-title"
+      aria-modal="true"
+      aria-hidden="true"
+      inert
+    >
+      <div class="atlas-header">
+        <div>
+          <p class="eyebrow">Navigation</p>
+          <h2 id="atlas-title">Signal atlas</h2>
+        </div>
+        <button id="atlas-close" class="icon-button" type="button" aria-label="Close signal atlas">×</button>
+      </div>
+
+      <button id="briefing-btn" class="briefing-card" type="button">
+        <span class="briefing-icon" aria-hidden="true">◎</span>
+        <span>
+          <span class="briefing-label">Start here</span>
+          <strong>Field briefing</strong>
+          <small>Why the silence matters</small>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <nav id="atlas-list" aria-label="Signals"></nav>
+
+      <div class="atlas-footer">
+        <div class="atlas-progress-copy">
+          <span>Expedition log</span>
+          <strong id="atlas-progress-label">0 of 22 signals explored</strong>
+        </div>
+        <div class="atlas-progress-track" aria-hidden="true">
+          <span id="atlas-progress-bar"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay"></div>
+    <div id="reticle" aria-hidden="true"><span></span></div>
+
+    <aside
+      id="reading-panel"
+      role="dialog"
+      aria-labelledby="section-title"
+      aria-describedby="panel-takeaway"
+      aria-modal="true"
+      aria-hidden="true"
+      inert
+    >
+      <div id="reading-progress" aria-hidden="true"><span></span></div>
+      <div class="panel-accent" aria-hidden="true"></div>
+
+      <div class="panel-toolbar">
+        <p id="panel-kicker" class="panel-kicker">Signal</p>
+        <div class="panel-tools">
+          <button id="copy-link-btn" class="panel-tool" type="button">Copy link</button>
+          <button class="close-btn" type="button" aria-label="Close reading panel">×</button>
+        </div>
+      </div>
+
+      <header class="panel-header">
+        <h2 id="section-title" class="section-title" tabindex="-1"></h2>
+        <p id="panel-takeaway" class="panel-takeaway"></p>
+        <div id="evidence-row" class="evidence-row">
+          <span id="evidence-status" class="evidence-status"></span>
+          <span id="reviewed-at" class="reviewed-at"></span>
+        </div>
+        <div class="panel-meta">
+          <span id="panel-index"></span>
+          <span aria-hidden="true">·</span>
+          <span id="reading-time"></span>
+        </div>
+      </header>
+
+      <article class="content"></article>
+
+      <nav class="chapter-nav" aria-label="Chapter navigation">
+        <button id="previous-signal" class="chapter-link chapter-link--previous" type="button">
+          <span class="chapter-direction">← Previous</span>
+          <strong class="chapter-title"></strong>
+        </button>
+        <button id="next-signal" class="chapter-link chapter-link--next" type="button">
+          <span class="chapter-direction">Next →</span>
+          <strong class="chapter-title"></strong>
+        </button>
+      </nav>
+    </aside>
+
+    <div id="hud">
+      <span class="hud-mode"><i aria-hidden="true"></i><span id="hud-mode-label">Orbit mode</span></span>
+      <span id="hud-instructions">Drag to orbit · scroll to zoom · select a signal to read</span>
+    </div>
+    <p id="world-keyboard-help" class="sr-only">
+      On the star map, press G for the signal atlas, F for flight mode, and M to mute.
+      In flight mode, use W and S for thrust, A and D to turn, and Space and Shift
+      to change altitude.
+    </p>
+
+    <div id="flight-controls" aria-label="Touch flight controls" hidden>
+      <div class="flight-pad flight-pad--turn">
+        <button type="button" data-flight-key="a" aria-label="Turn left">↶</button>
+        <button type="button" data-flight-key="d" aria-label="Turn right">↷</button>
+      </div>
+      <div class="flight-pad flight-pad--thrust">
+        <button type="button" data-flight-key="w" aria-label="Thrust forward">▲</button>
+        <button type="button" data-flight-key="s" aria-label="Reverse thrust">▼</button>
+      </div>
+      <div class="flight-pad flight-pad--altitude">
+        <button type="button" data-flight-key=" " aria-label="Ascend">＋</button>
+        <button type="button" data-flight-key="shift" aria-label="Descend">−</button>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

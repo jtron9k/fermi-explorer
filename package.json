@@ -1,0 +1,27 @@
+{
+  "name": "fermi-explorer",
+  "version": "1.0.0",
+  "description": "An interactive spatial essay about the Fermi paradox and cosmic silence.",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtron9k/fermi-explorer.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/verify.mjs",
+    "check": "npm test && npm run build"
+  },
+  "dependencies": {
+    "marked": "^18.0.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.1",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8"
+  }
+}
