@@ -9,7 +9,7 @@ interactive spatial essay that is ready to publish.
 
 ## Start here next session
 
-1. Follow the startup instruction in `CLAUDE.md`: run
+1. Follow the startup instruction in `AGENTS.md`: run
    `git status --short --branch` and `git remote -v`, then pull with
    `git pull --ff-only` before editing.
 2. Confirm that `origin` remains
